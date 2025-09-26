@@ -1,0 +1,98 @@
+# You will receive multiple CSV lines (one record per line) containing a mix of DOIs, titles, and placeholders (e.g., citation, reference). Judge primarily from the title text whether the paper uses deep learning to generate/predict radio coverage/quality maps.
+
+---
+
+## KEEP
+
+Lines whose titles clearly indicate deep learning is used to generate/predict a radio coverage/quality map.
+
+## UNCERTAIN
+
+Titles that don’t explicitly say “deep learning” but are likely learning-based/data-driven and target radio map/coverage/quality modeling or prediction; or titles that clearly use deep learning but it’s unclear if the target is a map.
+
+## DROP
+
+All other lines.
+
+---
+
+### (Optional) Web verification when uncertain
+
+If the title alone is ambiguous, you may consult authoritative public sources (e.g., IEEE Xplore, publisher pages, arXiv) to check whether the work:
+
+* actually uses deep learning, and/or
+* explicitly targets radio maps / coverage/quality maps.
+
+Do not up-classify a paper to KEEP unless either the title states it, or web evidence makes it unequivocal that the study is deep-learning-based for coverage/quality map generation/prediction.
+
+If web evidence is mixed or still unclear, classify as UNCERTAIN.
+
+---
+
+## Key definitions (must follow)
+
+### Deep Learning (DL)
+
+Titles (or verified descriptions) containing any of:
+deep learning, deep neural network, DNN, CNN, RNN/LSTM/GRU, Transformer, GNN/Graph Neural Network/GCN/GAT, GAN, autoencoder/AE, variational autoencoder/VAE, deep belief network/DBN, etc.
+
+### Coverage/Quality Map
+
+Titles mentioning or implying spatial map prediction of radio metrics, such as:
+radio map, radio environment map/REM, coverage map, path-loss map, propagation map, signal strength/RSSI/RSRP/RSRQ/SINR/SNR map, quality map, heatmap of signal/coverage, etc., where the action is generate/predict/estimate the spatial distribution.
+
+---
+
+## Common out-of-scope topics (usually DROP unless still “map + DL”)
+
+* modulation recognition
+* resource allocation
+* power control
+* MIMO detection
+* coding/decoding
+* beamforming
+* network slicing
+* generic “channel modeling/scatterer recognition/vehicular channel” that does not point to a coverage/quality map
+
+---
+
+## Decision rules
+
+### KEEP (must meet both):
+
+* Title (or verified description) clearly targets a coverage/quality/radio map, **and**
+* Uses deep learning (see list above).
+
+*Example:*
+“Deep Neural Networks for Radio Environment Map Prediction” → KEEP.
+
+### UNCERTAIN (any of the following):
+
+* Targets radio map/coverage/quality, but only says learning/transfer learning/machine learning (no explicit deep terms).
+* Clearly deep learning, but target as a map is unclear (e.g., “deep channel reconstruction” without map wording).
+* Web check is inconclusive.
+
+*Example:*
+“Transfer Learning for Tilt-Dependent Radio Map Prediction” → UNCERTAIN.
+
+### DROP
+
+Everything else, or topics clearly unrelated to maps.
+
+---
+
+## Output format (strict)
+
+Output exactly two sections, in this order:
+
+```
+# KEEP — followed by only the original CSV lines you keep (one per line, unchanged).
+
+# UNCERTAIN — followed by only the original CSV lines you deem uncertain (unchanged).
+```
+
+Preserve each kept/uncertain line verbatim (no edits, no reordering of fields, commas, spaces, or encoding).
+
+If a section has no lines, print only its header and leave it empty beneath.
+
+No extra commentary, no counts, no code blocks, no tables.
